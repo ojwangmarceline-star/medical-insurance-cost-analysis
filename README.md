@@ -6,10 +6,10 @@
 An end-to-end actuarial and public health evaluation of **1,338 policyholder records** (`$17.76M` total claim pool) designed to identify non-linear cost drivers, quantify compounding lifestyle risks, and inform targeted intervention strategies across underwriting and regional public health teams.
 
 ### Core Analytical Takeaways
-* **Interaction Risk (`4.70x` Cost Multiplier):** Elevated BMI alone increases non-smoker medical costs modestly (`$7,685.66` Normal vs. `$8,842.69` Obese). However, concurrent smoking and obesity (`BMI >= 30`) triggers a severe non-linear cost spike to **$41,557.99**—a **4.70x multiplier** over obese non-smokers.
-* **Macro Spend Concentration:** Policyholders classified as **Obese** represent **52.84%** of the population (`n = 707`) yet consume **61.93% ($11.00M)** of total healthcare expenditures. Combined with the **Overweight** cohort (`28.85%`), elevated BMI tiers account for **85.82% ($15.24M)** of all medical charges.
-* **Geographic Risk Divergence:** The **Southeast** carries the highest combined chronic-disease burden, leading all regions in both obesity prevalence (**66.76%**) and smoking rate (**25.00%**), generating **$5.36M** in total spend (`$14,735.41` average). Conversely, the **Northeast** ranks second in average cost (**$13,406.38**) despite having the lowest obesity rate (**44.14%**), driven by elevated smoking prevalence (**20.68%**).
-* **Demographic & Sample-Size :** Across statistically robust cohorts (`n >= 30`), **Obese Males** exhibit the highest dual-risk prevalence (**24.93%**, `93/373`). Apparent cost spikes in Underweight Female smokers (`33.33%`, `n = 12`) and sharp cost drops in 5-dependent households (`$8,786.04`, `n = 18`) reflect **small-sample variance** and should not be generalized for pricing models.
+ **Interaction Risk (`4.70x` Cost Multiplier):** Elevated BMI alone increases non-smoker medical costs modestly (`$7,685.66` Normal vs. `$8,842.69` Obese). However, concurrent smoking and obesity (`BMI >= 30`) triggers a severe non-linear cost spike to **$41,557.99**—a **4.70x multiplier** over obese non-smokers.
+ **Macro Spend Concentration:** Policyholders classified as **Obese** represent **52.84%** of the population (`n = 707`) yet consume **61.93% ($11.00M)** of total healthcare expenditures. Combined with the **Overweight** cohort (`28.85%`), elevated BMI tiers account for **85.82% ($15.24M)** of all medical charges.
+ **Geographic Risk Divergence:** The **Southeast** carries the highest combined chronic-disease burden, leading all regions in both obesity prevalence (**66.76%**) and smoking rate (**25.00%**), generating **$5.36M** in total spend (`$14,735.41` average). Conversely, the **Northeast** ranks second in average cost (**$13,406.38**) despite having the lowest obesity rate (**44.14%**), driven by elevated smoking prevalence (**20.68%**).
+ **Demographic & Sample-Size :** Across statistically robust cohorts (`n >= 30`), **Obese Males** exhibit the highest dual-risk prevalence (**24.93%**, `93/373`). Apparent cost spikes in Underweight Female smokers (`33.33%`, `n = 12`) and sharp cost drops in 5-dependent households (`$8,786.04`, `n = 18`) reflect **small-sample variance** and should not be generalized for pricing models.
 
 ---
 
@@ -32,14 +32,14 @@ medical-insurance-cost-analysis/
 ### 1. Data Engineering & Feature Standardization (`Python`)
 Python (`pandas`, `sqlalchemy`, `pyodbc`) was used for initial schema validation, dimensionality reduction, and clinical discretization prior to relational storage:
 
-* **Data Integrity Validation:** Executed `df.isnull().sum()` and `df.duplicated().sum()` to verify zero missing values and ensure record uniqueness across all 1,338 observations.
-* **Schema & Key Management:**
-  * Eliminated the redundant `obesity` indicator column via `df.drop(columns=['obesity'], errors='ignore')` to prevent collinearity and model clutter.
-  * Generated a deterministic surrogate primary key (`customer_id` starting at `1`) using `df.reset_index(drop=True)` and `df.insert(0, 'customer_id', df.index + 1)`.
-* **Domain-Driven Discretization (`pd.cut`):**
-  * Mapped continuous `bmi` values into WHO clinical classifications (`Underweight`, `Normal`, `Overweight`, `Obese`) using `pd.cut(df['bmi'], bins=[0, 18.5, 24.9, 29.9, 100], labels=...)`.
-  * Replaced arbitrary 15-year age intervals with actuarial/clinical life stages (`18-25 (Young Adult)`, `26-39 (Early Career)`, `40-49 (Mid-Life)`, `50-64 (Pre-Retirement)`) via `pd.cut()`.
-* **Relational Ingestion:** Loaded the transformed DataFrame into Microsoft SQL Server using `df.to_sql('Insurance', con=engine, if_exists='replace', index=False)` to suppress index duplication.
+**Data Integrity Validation:** Executed `df.isnull().sum()` and `df.duplicated().sum()` to verify zero missing values and ensure record uniqueness across all 1,338 observations.
+ **Schema & Key Management:**
+  Eliminated the redundant `obesity` indicator column via `df.drop(columns=['obesity'], errors='ignore')` to prevent collinearity and model clutter.
+  
+ **Domain-Driven Discretization (`pd.cut`):**
+   Mapped continuous `bmi` values into WHO clinical classifications (`Underweight`, `Normal`, `Overweight`, `Obese`) using `pd.cut(df['bmi'], bins=[0, 18.5, 24.9, 29.9, 100], labels=...)`.
+  Replaced arbitrary 15-year age intervals with actuarial/clinical life stages (`18-25 (Young Adult)`, `26-39 (Early Career)`, `40-49 (Mid-Life)`, `50-64 (Pre-Retirement)`) via `pd.cut()`.
+**Relational Ingestion:** Loaded the transformed DataFrame into Microsoft SQL Server using `df.to_sql('Insurance', con=engine, if_exists='replace', index=False)` to suppress index duplication.
 
 ### 2. Relational Modeling & Stakeholder Queries (`SQL Server / T-SQL`)
 Business logic was centralized in a database view (`dbo.vw_Insurance_Analysis`) to ensure a single source of truth before BI consumption:
@@ -120,4 +120,4 @@ Business logic was centralized in a database view (`dbo.vw_Insurance_Analysis`) 
 | **5** | 18 | $8,786.04 | $8,183.85 | $19,023.26 | $158,148.64 |
 
 
-# medical-insurance-cost-analysis
+
