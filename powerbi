@@ -1,0 +1,8 @@
+## . Power BI Dashboard & Executive Report
+
+ 📄 **[View Full Power BI Dashboard Report (PDF)](https://drive.google.com/file/d/1LuujjUAi_bX8IH_Wi06PdCMFyv9DHNad/view?usp=sharing)**
+ 📊 **[ Interactive Power BI File (.pbix)](https://drive.google.com/file/d/1LuujjUAi_bX8IH_Wi06PdCMFyv9DHNad/view?usp=drive_link)**
+
+### Dashboard Page Breakdown
+1. **Page 1 — Medical Insurance Cost & Risk Analysis:** Highlights the overall **$13.27K** average charge, **$9.38K** median charge, and **3.80x** overall smoker cost multiplier, alongside horizontal bar comparisons showing how obesity + smoking spikes costs above **$41K** and how expenses climb steadily from `18-25` to `50-64`.
+2. **Page 2 — Public Health & Population Profile:** Tracks population-level metrics (**20.48%** smoker prevalence and a balanced **0.98** female-to-male ratio), compares headcount across BMI categories, illustrates household size (`0` to `5` dependents) against sample volume, and breaks down regional smoker vs. non-smoker costs led by the **Southeast**.
