@@ -120,3 +120,4 @@ Business logic was centralized in a database view (`dbo.vw_Insurance_Analysis`) 
 | **5** | 18 | $8,786.04 | $8,183.85 | $19,023.26 | $158,148.64 |
 
 
+# medical-insurance-cost-analysis
